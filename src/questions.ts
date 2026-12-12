@@ -1,4 +1,4 @@
-export type Topic='integer'|'fraction'|'linear'|'pythagoras'|'circle'|'probability';
+export type Topic='integer'|'fraction'|'linear'|'pythagoras'|'circle'|'probability'|'ratio'|'percent'|'power'|'statistics'|'volume'|'scale';
 export type Question={prompt:string;answer:string;explanation:string};
 export function generate(topic:Topic,seed:number):Question{
 if(!Number.isSafeInteger(seed)||seed<0)throw new Error('Invalid seed');
@@ -10,5 +10,11 @@ case 'linear':return {prompt:`${a}x + ${b} = ${a*b+b}. Nilai x?`,answer:String(b
 case 'pythagoras':return {prompt:`Sisi siku-siku ${3*a} dan ${4*a}. Panjang hipotenusa?`,answer:String(5*a),explanation:'Gunakan akar jumlah kuadrat kedua sisi siku-siku.'};
 case 'circle':return {prompt:`Jari-jari ${a}. Luas dalam satuan π?`,answer:String(a*a),explanation:'Luas = πr²; koefisien π adalah r².'};
 case 'probability':return {prompt:`Ada ${a} bola merah dan ${b} bola biru. Peluang mengambil merah?`,answer:`${a}/${a+b}`,explanation:'Bagi jumlah bola merah dengan jumlah seluruh bola.'};
+case 'ratio':return {prompt:`Jika ${a} buku berharga ${a*b} ribu rupiah, harga satu buku (ribu rupiah)?`,answer:String(b),explanation:"Bagi harga total dengan jumlah buku."};
+case 'percent':return {prompt:`${a*10}% dari ${b*10} = ?`,answer:String(a*b),explanation:"Kalikan nilai dengan persentase dibagi 100."};
+case 'power':return {prompt:`${a}² = ?`,answer:String(a*a),explanation:"Kalikan bilangan dengan dirinya sendiri."};
+case 'statistics':return {prompt:`Rata-rata dari ${a}, ${a+b}, ${a+2*b}?`,answer:String(a+b),explanation:"Jumlahkan ketiga nilai lalu bagi tiga."};
+case 'volume':return {prompt:`Balok berukuran ${a}, ${b}, 3. Volumenya?`,answer:String(a*b*3),explanation:"Kalikan panjang, lebar, dan tinggi."};
+case 'scale':return {prompt:`Sisi ${a} diperbesar dengan faktor ${b}. Panjang baru?`,answer:String(a*b),explanation:"Kalikan panjang awal dengan faktor skala."};
 }}
 export function recommendation(correct:number,total:number):'remedial'|'practice'|'enrichment'{if(!Number.isInteger(correct)||!Number.isInteger(total)||total<=0||correct<0||correct>total)throw new Error('Invalid score');return correct/total<0.6?'remedial':correct/total<0.8?'practice':'enrichment';}
