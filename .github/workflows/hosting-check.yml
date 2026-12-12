@@ -1,0 +1,28 @@
+name: Hosting compatibility
+on:
+  push:
+    branches: [v1-full-edition]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-hosting:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build -- --base=/PakKom-Math-Learning/
+      - name: Verify subpath assets
+        run: |
+          grep -q 'href="/PakKom-Math-Learning/manifest.webmanifest"' dist/index.html
+          grep -q 'src="/PakKom-Math-Learning/assets/' dist/index.html
+          node --check dist/sw.js
+          node -e "const m=JSON.parse(require('fs').readFileSync('dist/manifest.webmanifest')); if(m.scope!=='./'||m.start_url!=='./') process.exit(1)"
+      - run: npm run build
+      - name: Verify root assets
+        run: |
+          grep -q 'href="/manifest.webmanifest"' dist/index.html
+          grep -q 'src="/assets/' dist/index.html
