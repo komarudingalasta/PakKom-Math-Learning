@@ -45,3 +45,6 @@ CI #79 passed at 5318c3a. Local account/lesson/phase scoped practice draft resto
 
 ## Integrated exploration
 CI #80 passed at ebc029b. Added exploration phase with parameter controls for all 18 generators and SVG for circle, fraction and Pythagoras. Other topics currently numerical exploration only; dedicated visual labs and browser tests pending.
+
+## Visual exploration expansion
+CI #81 passed at 124c58c. Added number line, probability objects, mean chart and square arrays; seven dedicated visual topics. Removed unused B control for single-parameter topics. Browser verification pending.
