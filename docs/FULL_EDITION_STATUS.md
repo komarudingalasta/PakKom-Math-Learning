@@ -54,3 +54,6 @@ CI #82 passed at e6b21c8. Added percent grid, arithmetic sequence bars, square-r
 
 ## Core-first release strategy
 CI #83 passed at 8cba939. User approved prioritizing operational core over content expansion. Retain 24 lessons, 18 generators, 11 visual topics. Full Edition remains long-term target. Added account-scoped IndexedDB progress snapshot with localStorage fallback; practice drafts remain localStorage. Browser and sync tests pending. Release requires deployment, auth, security and 36-user tests.
+
+## Storage resilience
+CI #84 passed at 9cfa56d. Progress snapshots now carry timestamps; restore chooses newer local backup over stale IndexedDB, and IndexedDB writes proceed even if localStorage fails. Browser tests pending.
