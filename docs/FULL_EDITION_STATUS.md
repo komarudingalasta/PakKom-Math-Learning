@@ -48,3 +48,6 @@ CI #80 passed at ebc029b. Added exploration phase with parameter controls for al
 
 ## Visual exploration expansion
 CI #81 passed at 124c58c. Added number line, probability objects, mean chart and square arrays; seven dedicated visual topics. Removed unused B control for single-parameter topics. Browser verification pending.
+
+## Visual exploration milestone 2
+CI #82 passed at e6b21c8. Added percent grid, arithmetic sequence bars, square-root array and unit-price book model. Eleven visual topics; seven numerical-only topics remain. Browser verification pending.
