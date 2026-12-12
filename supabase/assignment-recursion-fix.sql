@@ -1,0 +1,4 @@
+create function math_private.owns_published_course(cid uuid) returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.courses c join public.staff_roles s on s.user_id=c.owner_id where c.id=cid and c.owner_id=auth.uid() and c.status='published') $$;
+revoke all on function math_private.owns_published_course(uuid) from public,anon;
+grant execute on function math_private.owns_published_course(uuid) to authenticated;
+alter policy staff_assignment_insert on public.assignments with check(math_private.owns_class(class_id) and math_private.owns_published_course(course_id));
