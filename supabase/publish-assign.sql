@@ -1,0 +1,8 @@
+create function public.publish_course(cid uuid) returns void language plpgsql security invoker set search_path='' as $$ begin if not exists(select 1 from public.staff_roles where user_id=auth.uid()) then raise exception 'Staff required'; end if; if not exists(select 1 from public.modules where course_id=cid) then raise exception 'Modules required'; end if; update public.courses set status='published' where id=cid and owner_id=auth.uid() and status='draft'; if not found then raise exception 'Draft unavailable'; end if; end $$;
+revoke all on function public.publish_course(uuid) from public,anon;
+grant execute on function public.publish_course(uuid) to authenticated;
+create function public.assign_course(cid uuid,clid uuid) returns void language plpgsql security invoker set search_path='' as $$ begin if not math_private.owns_class(clid) or not exists(select 1 from public.courses where id=cid and owner_id=auth.uid() and status='published') then raise exception 'Assignment unavailable'; end if; insert into public.assignments(class_id,course_id) values(clid,cid) on conflict do nothing; end $$;
+revoke all on function public.assign_course(uuid,uuid) from public,anon;
+grant execute on function public.assign_course(uuid,uuid) to authenticated;
+grant insert on public.assignments to authenticated;
+create policy staff_assignment_insert on public.assignments for insert to authenticated with check(math_private.owns_class(class_id) and exists(select 1 from public.courses c where c.id=course_id and c.owner_id=auth.uid() and c.status='published'));
