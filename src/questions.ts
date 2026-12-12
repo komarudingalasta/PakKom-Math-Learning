@@ -1,4 +1,4 @@
-export type Topic='integer'|'fraction'|'linear'|'pythagoras'|'circle'|'probability'|'ratio'|'percent'|'power'|'statistics'|'volume'|'scale';
+export type Topic='integer'|'fraction'|'linear'|'pythagoras'|'circle'|'probability'|'ratio'|'percent'|'power'|'statistics'|'volume'|'scale'|'root'|'function'|'sequence'|'inequality'|'system'|'translation';
 export type Question={prompt:string;answer:string;explanation:string};
 export function generate(topic:Topic,seed:number):Question{
 if(!Number.isSafeInteger(seed)||seed<0)throw new Error('Invalid seed');
@@ -16,5 +16,11 @@ case 'power':return {prompt:`${a}² = ?`,answer:String(a*a),explanation:"Kalikan
 case 'statistics':return {prompt:`Rata-rata dari ${a}, ${a+b}, ${a+2*b}?`,answer:String(a+b),explanation:"Jumlahkan ketiga nilai lalu bagi tiga."};
 case 'volume':return {prompt:`Balok berukuran ${a}, ${b}, 3. Volumenya?`,answer:String(a*b*3),explanation:"Kalikan panjang, lebar, dan tinggi."};
 case 'scale':return {prompt:`Sisi ${a} diperbesar dengan faktor ${b}. Panjang baru?`,answer:String(a*b),explanation:"Kalikan panjang awal dengan faktor skala."};
+case 'root':return {prompt:`√${a*a} = ?`,answer:String(a),explanation:"Akar kuadrat utama tidak negatif."};
+case 'function':return {prompt:`f(x)=${a}x+${b}. f(3) = ?`,answer:String(3*a+b),explanation:"Substitusikan masukan ke rumus."};
+case 'sequence':return {prompt:`${a}, ${a+b}, ${a+2*b}, ... Suku berikutnya = ?`,answer:String(a+3*b),explanation:"Tambahkan beda tetap."};
+case 'inequality':return {prompt:`${a}x ≤ ${a*b}. Nilai bulat terbesar x = ?`,answer:String(b),explanation:"Bagi kedua ruas dengan koefisien positif."};
+case 'system':return {prompt:`x+y=${a+b}, x−y=${a-b}. Nilai x = ?`,answer:String(a),explanation:"Jumlahkan persamaan lalu bagi dua."};
+case 'translation':return {prompt:`Titik (${a},3) ditranslasi (${b},1). Absis baru = ?`,answer:String(a+b),explanation:"Tambahkan komponen horizontal."};
 }}
 export function recommendation(correct:number,total:number):'remedial'|'practice'|'enrichment'{if(!Number.isInteger(correct)||!Number.isInteger(total)||total<=0||correct<0||correct>total)throw new Error('Invalid score');return correct/total<0.6?'remedial':correct/total<0.8?'practice':'enrichment';}

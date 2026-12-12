@@ -18,4 +18,10 @@ export const lessons:Lesson[]=[
 {"id":"8-1-power","grade":8,"semester":1,"title":"Pangkat","objective":"Menghitung kuadrat","concept":"Pangkat dua berarti perkalian dua faktor yang sama.","example":"7² = 49.","topic":"power"},
 {"id":"8-2-statistics","grade":8,"semester":2,"title":"Statistika","objective":"Menghitung rata-rata","concept":"Rata-rata adalah jumlah data dibagi banyak data.","example":"Rata-rata 2, 4, 6 adalah 4.","topic":"statistics"},
 {"id":"9-1-volume","grade":9,"semester":1,"title":"Volume balok","objective":"Menghitung volume balok","concept":"Volume balok adalah panjang kali lebar kali tinggi.","example":"2 × 3 × 4 = 24.","topic":"volume"},
-{"id":"9-2-scale","grade":9,"semester":2,"title":"Kesebangunan","objective":"Menggunakan faktor skala","concept":"Sisi bersesuaian pada bangun sebangun memiliki rasio tetap.","example":"Sisi 4 dengan faktor 3 menjadi 12.","topic":"scale"}];
+{"id":"9-2-scale","grade":9,"semester":2,"title":"Kesebangunan","objective":"Menggunakan faktor skala","concept":"Sisi bersesuaian pada bangun sebangun memiliki rasio tetap.","example":"Sisi 4 dengan faktor 3 menjadi 12.","topic":"scale"},
+{"id":"8-1-root","grade":8,"semester":1,"title":"Akar kuadrat","objective":"Menentukan akar kuadrat","concept":"Akar kuadrat utama tidak negatif.","example":"√81 = 9.","topic":"root"},
+{"id":"8-1-function","grade":8,"semester":1,"title":"Nilai fungsi","objective":"Menghitung nilai fungsi","concept":"Substitusikan masukan ke rumus.","example":"f(x)=2x+3, f(4)=11.","topic":"function"},
+{"id":"8-1-sequence","grade":8,"semester":1,"title":"Pola aritmetika","objective":"Menentukan suku berikutnya","concept":"Tambahkan beda tetap.","example":"2, 5, 8, 11.","topic":"sequence"},
+{"id":"7-2-inequality","grade":7,"semester":2,"title":"Pertidaksamaan","objective":"Menentukan batas atas","concept":"Bagi kedua ruas dengan koefisien positif.","example":"2x ≤ 8, batas atas 4.","topic":"inequality"},
+{"id":"8-2-system","grade":8,"semester":2,"title":"SPLDV","objective":"Menggunakan eliminasi","concept":"Jumlahkan persamaan lalu bagi dua.","example":"x+y=7, x−y=1, x=4.","topic":"system"},
+{"id":"9-2-translation","grade":9,"semester":2,"title":"Translasi","objective":"Menentukan absis baru","concept":"Tambahkan komponen horizontal.","example":"(2,3) + (4,1) = (6,4).","topic":"translation"}];
