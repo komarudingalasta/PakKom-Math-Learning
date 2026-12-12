@@ -42,3 +42,6 @@ CI #78 passed at 5e26d1c. Persist selected learning phase and suppress diagnosti
 
 ## Formative draft recovery
 CI #79 passed at 5318c3a. Local account/lesson/phase scoped practice draft restores seed, answer, feedback and partial score; storage errors visible. Browser tests pending. LocalStorage interim, not IndexedDB/cloud sync.
+
+## Integrated exploration
+CI #80 passed at ebc029b. Added exploration phase with parameter controls for all 18 generators and SVG for circle, fraction and Pythagoras. Other topics currently numerical exploration only; dedicated visual labs and browser tests pending.
