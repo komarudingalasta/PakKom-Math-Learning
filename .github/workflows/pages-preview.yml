@@ -1,0 +1,39 @@
+name: Core Pages staging
+on:
+  push:
+    branches: [v1-full-edition]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: math-pages-staging
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build -- --base=/PakKom-Math-Learning/
+        env:
+          VITE_SUPABASE_URL: https://lfhjbypuhomvbyvbmydq.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_Me2YkKbzhq9cmS4N8F4FJA_bh1NONOt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy staging
+        id: deployment
+        uses: actions/deploy-pages@v4
