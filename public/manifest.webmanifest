@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "PakKom Math Learning",
+  "short_name": "PakKom Math",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F8F9FC",
+  "theme_color": "#741F40",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
