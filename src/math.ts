@@ -1,0 +1,2 @@
+export function numeric(s:string):number|null { const v=s.trim().replace(',','.'); if(v.length>80)return null; const m=v.match(/^([+-]?\d+(?:\.\d+)?)\s*\/\s*([+-]?\d+(?:\.\d+)?)$/); let n:number; if(m){if(Number(m[2])===0)return null;n=Number(m[1])/Number(m[2]);}else if(/^[+-]?\d+(?:\.\d+)?%?$/.test(v)){n=Number(v.replace('%',''))/(v.endsWith('%')?100:1);}else{return null;}return Number.isFinite(n)?n:null; }
+export function equivalent(a:string,b:string):boolean {const x=numeric(a),y=numeric(b);return x!==null&&y!==null&&Math.abs(x-y)<=1e-9*Math.max(1,Math.abs(y));}
