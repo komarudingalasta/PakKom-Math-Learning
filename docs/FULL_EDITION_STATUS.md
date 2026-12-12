@@ -36,3 +36,6 @@ Keep main unchanged until all mandatory gates pass. Use only v1-full-edition and
 
 ## Learning milestone
 CI #77 passed at 2a596ce. 24 provisional lessons, 18 generators. New local account-scoped formative history, diagnostic, concept, practice and mastery review. Pending CI and browser tests. LocalStorage only; no cloud sync, mid-session recovery, teacher configuration, integrated labs or official grades. Vercel GitHub authorization remains unresolved.
+
+## Recovery refinement
+CI #78 passed at 5e26d1c. Persist selected learning phase and suppress diagnostic answer feedback. Mid-session answers still not restored; cloud sync pending.
