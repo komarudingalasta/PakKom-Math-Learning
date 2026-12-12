@@ -39,3 +39,6 @@ CI #77 passed at 2a596ce. 24 provisional lessons, 18 generators. New local accou
 
 ## Recovery refinement
 CI #78 passed at 5e26d1c. Persist selected learning phase and suppress diagnostic answer feedback. Mid-session answers still not restored; cloud sync pending.
+
+## Formative draft recovery
+CI #79 passed at 5318c3a. Local account/lesson/phase scoped practice draft restores seed, answer, feedback and partial score; storage errors visible. Browser tests pending. LocalStorage interim, not IndexedDB/cloud sync.
