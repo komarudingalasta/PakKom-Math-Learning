@@ -37,3 +37,12 @@ jobs:
       - name: Deploy staging
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify deployed website and assets
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          curl --fail --silent --show-error --retry 6 --retry-all-errors --retry-delay 10 "${PAGE_URL%/}/" -o /tmp/math-index.html
+          grep -q 'PakKom Math Learning' /tmp/math-index.html
+          curl --fail --silent --show-error "${PAGE_URL%/}/manifest.webmanifest" -o /tmp/math-manifest.json
+          curl --fail --silent --show-error "${PAGE_URL%/}/sw.js" -o /tmp/math-sw.js
+          node --check /tmp/math-sw.js
