@@ -46,3 +46,11 @@ jobs:
           curl --fail --silent --show-error "${PAGE_URL%/}/manifest.webmanifest" -o /tmp/math-manifest.json
           curl --fail --silent --show-error "${PAGE_URL%/}/sw.js" -o /tmp/math-sw.js
           node --check /tmp/math-sw.js
+      - name: Verify Supabase public connectivity and Google provider
+        env:
+          SUPABASE_URL: https://lfhjbypuhomvbyvbmydq.supabase.co
+          PUBLIC_KEY: sb_publishable_Me2YkKbzhq9cmS4N8F4FJA_bh1NONOt
+        run: |
+          curl --fail --silent --show-error --retry 3 -H "apikey: $PUBLIC_KEY" "$SUPABASE_URL/auth/v1/settings" -o /tmp/math-auth-settings.json
+          node -e "const s=JSON.parse(require('fs').readFileSync('/tmp/math-auth-settings.json')); if(s.external?.google!==true){console.error('Google provider is not enabled');process.exit(1)}"
+          curl --fail --silent --show-error -H "apikey: $PUBLIC_KEY" "$SUPABASE_URL/rest/v1/" -o /dev/null
