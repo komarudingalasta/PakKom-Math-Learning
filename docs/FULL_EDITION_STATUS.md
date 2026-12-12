@@ -1,0 +1,35 @@
+# Full Edition status
+
+Baseline: 2280f3311eebf59c6e1b39aa361ca6215fabf2bb; Quality checks #71 (48919444953) succeeded: npm test and npm run build.
+
+## Assessment audit (live database, 2026-12-12)
+- Public RPC wrappers submit_assessment and create_numeric_assessment grant execute to authenticated, not PUBLIC.
+- Private grading function checks auth.uid(), published course and independent access or approved class membership. Grades numeric answers against private keys. Unique student/assessment and student/request constraints prevent duplicate rows.
+- Verified effective privileges: authenticated and anon cannot SELECT private keys; authenticated cannot INSERT or UPDATE results; anon cannot execute submit_assessment.
+- Result SELECT policy restricts student_id to auth.uid().
+- No database mutation performed. These are metadata checks, not multi-user runtime tests.
+- IndexedDB draft implementation committed; browser recovery, concurrent tabs, network interruption and cross-account tests remain outstanding. Offline reopening requires server access currently.
+- Server accepts incomplete answers as incorrect; UI requires all answers. Review intended submission policy before changing.
+
+## MASTER_SPEC matrix
+| Area | Evidence | Remaining gate |
+|---|---|---|
+| Auth/profile | AuthGate, Google PKCE | OAuth runtime, role tests |
+| Class membership | JoinClass referenced | approval and isolation tests |
+| Course builder | SavedCourses, AssessmentBuilder | versioning/import/export audit |
+| Assigned learning | AssignedLearning, module progress | functional and access tests |
+| Curriculum VII–IX | catalog referenced | full content and teacher validation |
+| Practice/adaptive/remedial | Practice referenced | coverage and rule audit |
+| Assessment | Assessment, AssessmentBuilder, RPC | browser, integration, concurrency tests |
+| Labs | main Lab, ExtraLab | all-topic coverage |
+| Knowledge | Knowledge referenced | content audit |
+| XP/badges/certificates | unverified | implementation audit |
+| Analytics/export | unverified | implementation audit |
+| Offline/PWA | service worker registration, IndexedDB drafts | offline recovery and account isolation |
+| Security/audit/backup | assessment metadata checks | full RLS, storage, audit, restore tests |
+| UI/accessibility | existing React UI | responsive, dark mode, accessibility tests |
+| Deployment | no matching Vercel project found in prior search | free preview, env, OAuth, smoke tests |
+| QA | existing CI green | E2E, 36-user load, regression |
+
+## Release and recovery
+Keep main unchanged until all mandatory gates pass. Use only v1-full-edition and existing Supabase project; do not touch quiz tables or other apps. No paid services. Never commit secrets. For recovery inspect branch HEAD and workflow results before retrying a write. Last verified code baseline above; this document is a status checkpoint, not production approval.
