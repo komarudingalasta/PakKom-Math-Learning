@@ -1,4 +1,2 @@
 # Status
-Clean foundation retained. Added seven-table database schema draft, RLS and explicit grants, database/security/deployment documentation. SQL not applied or tested. Build and tests not run. Supabase inactive project reuse not authorized; no other projects modified. Next: validate schema with isolated DB, implement Google auth and onboarding, membership RPC, content versioning and scoring. Full scope remains open. Do not release main.
-
-Added six-topic deterministic question generator, local practice UI, transparent adaptive thresholds and test source. No official scoring or persistence yet. Build and tests still pending.
+Checkpoint 0ffa0df passed GitHub Actions build and unit tests. Six introductory lessons and grade/semester browser integrated. New topic-locked practice and catalog integrity tests committed at bcaa938; latest CI pending. Curriculum placement provisional. Seven-table SQL draft not applied or tested. No official scoring or persistence. Dedicated Supabase project inactive/unresolved; Google OAuth, course builder, full curriculum, roles, analytics, gamification, PWA, backup, security and deployment remain open. Do not release main.
