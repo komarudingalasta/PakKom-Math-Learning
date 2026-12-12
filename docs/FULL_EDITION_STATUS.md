@@ -57,3 +57,6 @@ CI #83 passed at 8cba939. User approved prioritizing operational core over conte
 
 ## Storage resilience
 CI #84 passed at 9cfa56d. Progress snapshots now carry timestamps; restore chooses newer local backup over stale IndexedDB, and IndexedDB writes proceed even if localStorage fails. Browser tests pending.
+
+## Cloud progress foundation
+CI #85 passed at 87be953. Applied math_formative_progress migration to existing Supabase project. Verified RLS enabled, anon SELECT false, authenticated SELECT true, three owner policies. SQL reference in docs/sql/math_formative_progress.sql (already applied; do not rerun). Snapshot is untrusted formative data, never official scores. Client sync, revision compare-and-swap and runtime isolation tests pending. No other tables modified.
