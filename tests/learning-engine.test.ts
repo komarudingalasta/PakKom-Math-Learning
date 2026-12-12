@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import{mastery,append,latest}from'../src/learningEngine.ts';
+test('mastery thresholds',()=>{assert.equal(mastery({correct:4,total:5}),'mastered');assert.equal(mastery({correct:3,total:5}),'practice');assert.equal(mastery({correct:2,total:5}),'remedial');assert.throws(()=>mastery({correct:6,total:5}));});
+test('history is lesson and phase scoped',()=>{const e={lesson:'a',phase:'practice' as const,correct:4,total:5,at:1};const h=append([],e);assert.deepEqual(latest(h,'a','practice'),e);assert.equal(latest(h,'b','practice'),undefined);assert.equal(latest(h,'a','diagnostic'),undefined);});

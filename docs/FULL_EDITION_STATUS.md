@@ -33,3 +33,6 @@ Baseline: 2280f3311eebf59c6e1b39aa361ca6215fabf2bb; Quality checks #71 (48919444
 
 ## Release and recovery
 Keep main unchanged until all mandatory gates pass. Use only v1-full-edition and existing Supabase project; do not touch quiz tables or other apps. No paid services. Never commit secrets. For recovery inspect branch HEAD and workflow results before retrying a write. Last verified code baseline above; this document is a status checkpoint, not production approval.
+
+## Learning milestone
+CI #77 passed at 2a596ce. 24 provisional lessons, 18 generators. New local account-scoped formative history, diagnostic, concept, practice and mastery review. Pending CI and browser tests. LocalStorage only; no cloud sync, mid-session recovery, teacher configuration, integrated labs or official grades. Vercel GitHub authorization remains unresolved.
