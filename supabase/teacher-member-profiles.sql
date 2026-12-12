@@ -1,0 +1,1 @@
+create policy teacher_member_profile_read on public.profiles for select to authenticated using(exists(select 1 from public.class_memberships m where m.student_id=profiles.id and math_private.owns_class(m.class_id) and m.status in ('pending','approved')));
