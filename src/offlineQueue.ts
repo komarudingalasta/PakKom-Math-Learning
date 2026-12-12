@@ -1,0 +1,9 @@
+export type PendingAnswer={id:string;accountId:string;attemptId:string;questionId:string;answer:string;createdAt:number};
+const DB='pakkom-math-pending';
+function open():Promise<IDBDatabase>{return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{const s=req.result.createObjectStore('answers',{keyPath:['accountId','id']});s.createIndex('account','accountId')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('Database offline terkunci'))})}
+async function tx<T>(mode:IDBTransactionMode,work:(s:IDBObjectStore)=>IDBRequest<T>):Promise<T>{const db=await open();try{return await new Promise<T>((resolve,reject)=>{const t=db.transaction('answers',mode);const req=work(t.objectStore('answers'));t.oncomplete=()=>resolve(req.result);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error??new Error('Transaksi dibatalkan'))})}finally{db.close()}}
+function account(id:string){if(!id||id.length>128)throw new Error('Akun tidak valid');return id}
+export async function enqueue(accountId:string,entry:Omit<PendingAnswer,'accountId'>){account(accountId);if(!entry.id||!entry.attemptId||!entry.questionId||entry.answer.length>4000||!Number.isFinite(entry.createdAt))throw new Error('Jawaban tidak valid');await tx('readwrite',s=>s.put({...entry,accountId}))}
+export async function pending(accountId:string):Promise<PendingAnswer[]>{return tx('readonly',s=>s.index('account').getAll(account(accountId)))}
+export async function acknowledge(accountId:string,id:string){await tx('readwrite',s=>s.delete([account(accountId),id]))}
+export async function syncPending(accountId:string,send:(entry:PendingAnswer)=>Promise<boolean>){let sent=0;for(const entry of await pending(accountId)){if(!await send(entry))break;await acknowledge(accountId,entry.id);sent++}return sent}
