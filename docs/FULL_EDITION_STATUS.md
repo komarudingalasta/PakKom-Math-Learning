@@ -60,3 +60,6 @@ CI #84 passed at 9cfa56d. Progress snapshots now carry timestamps; restore choos
 
 ## Cloud progress foundation
 CI #85 passed at 87be953. Applied math_formative_progress migration to existing Supabase project. Verified RLS enabled, anon SELECT false, authenticated SELECT true, three owner policies. SQL reference in docs/sql/math_formative_progress.sql (already applied; do not rerun). Snapshot is untrusted formative data, never official scores. Client sync, revision compare-and-swap and runtime isolation tests pending. No other tables modified.
+
+## Release-first checkpoint
+Verified code 6d0c23a275a9bed1a70175a22e565411e990a782: Quality checks #95 and Hosting compatibility #1 succeeded. Root and subpath builds, manifest paths and service worker syntax passed. Account-scoped cloud progress sync uses revision compare-and-swap; teacher course draft recovery, JSON export and independent revision copies implemented. Runtime tests remain pending. Dashboard not committed. Vercel Git integration previously rejected; GitHub Pages alternative requires repository Settings > Pages > GitHub Actions. No Pages settings action exposed by connector. No production release. Browser OAuth, role isolation, 36-user test and offline tests remain release gates. Keep main unchanged. Content expansion paused at 24 lessons, 18 generators and 11 visual topics.
