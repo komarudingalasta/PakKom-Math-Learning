@@ -51,3 +51,6 @@ CI #81 passed at 124c58c. Added number line, probability objects, mean chart and
 
 ## Visual exploration milestone 2
 CI #82 passed at e6b21c8. Added percent grid, arithmetic sequence bars, square-root array and unit-price book model. Eleven visual topics; seven numerical-only topics remain. Browser verification pending.
+
+## Core-first release strategy
+CI #83 passed at 8cba939. User approved prioritizing operational core over content expansion. Retain 24 lessons, 18 generators, 11 visual topics. Full Edition remains long-term target. Added account-scoped IndexedDB progress snapshot with localStorage fallback; practice drafts remain localStorage. Browser and sync tests pending. Release requires deployment, auth, security and 36-user tests.
